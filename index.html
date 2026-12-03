@@ -1,0 +1,206 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sorteos Roblox</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#0d1024;
+ color:white;
+}
+header{
+ background:linear-gradient(120deg,#392078,#1558a8);
+ padding:24px 16px;
+ text-align:center;
+}
+header h1{font-size:27px;margin:8px 0}
+header p{color:#dcdcff}
+nav{
+ display:flex;gap:17px;overflow-x:auto;
+ padding:15px;background:#171b38;
+ position:sticky;top:0;z-index:5;
+}
+nav a{color:#c9c8ff;text-decoration:none;white-space:nowrap;font-size:14px}
+.hero{
+ text-align:center;padding:45px 18px;
+ background:radial-gradient(circle at top,#373080,#10152e 75%);
+}
+.hero h2{font-size:30px;color:#c7b8ff}
+button{
+ border:0;border-radius:10px;padding:13px 19px;
+ background:linear-gradient(100deg,#7951e8,#2679dc);
+ color:white;font-weight:bold;cursor:pointer;
+}
+section{padding:25px 17px;scroll-margin-top:65px}
+h2{color:#bbaaff}
+.card{
+ background:#191e3d;border:1px solid #343b70;
+ border-radius:16px;padding:18px;margin:13px 0;
+}
+.tag{color:#85c5ff;font-size:12px}
+.prize{font-size:45px;text-align:center;padding:15px}
+input,textarea,select{
+ width:100%;padding:13px;margin:8px 0 15px;
+ border:1px solid #515b91;border-radius:9px;
+ background:#10152e;color:white;
+}
+label{font-size:14px;color:#d6d5ff}
+small{color:#aeb7db}
+ul{line-height:2;color:#dedcff;padding-left:22px}
+.ticket{
+ background:#30265f;border:1px dashed #aa9aff;
+ border-radius:12px;padding:17px;text-align:center;
+}
+footer{text-align:center;background:#171b38;padding:25px;color:#b8b8dc}
+.hidden{display:none}
+</style>
+</head>
+<body>
+
+<header>
+ <div>🎮 💜 🎟️</div>
+ <h1>SORTEOS ROBLOX</h1>
+ <p>¡Tu oportunidad de ganar comienza aquí!</p>
+</header>
+
+<nav>
+ <a href="#inicio">Inicio</a>
+ <a href="#sorteos">Sorteos</a>
+ <a href="#participar">Participar</a>
+ <a href="#participantes">Participantes</a>
+ <a href="#reglas">Reglas</a>
+ <a href="#ganadores">Ganadores</a>
+ <a href="#admin">Administración</a>
+</nav>
+
+<div class="hero" id="inicio">
+ <h2>¡BIENVENIDO A LOS SORTEOS!</h2>
+ <p>Participa, consigue tus tickets y descubre si eres el ganador.</p>
+ <button onclick="document.getElementById('sorteos').scrollIntoView({behavior:'smooth'})">
+ VER SORTEOS 🎁
+ </button>
+</div>
+
+<section id="sorteos">
+ <h2>🎁 SORTEOS ACTIVOS</h2>
+ <div class="card">
+  <div class="prize">💎</div>
+  <span class="tag">SORTEO DE EJEMPLO</span>
+  <h3>¡Próximamente!</h3>
+  <p>Muy pronto anunciaremos nuestros primeros premios.</p>
+  <small>Estado: En preparación</small>
+ </div>
+</section>
+
+<section id="participar">
+ <h2>🎟️ FORMULARIO DE PARTICIPACIÓN</h2>
+ <div class="card">
+  <p>Completa tus datos para solicitar tu participación.</p>
+  <form id="formulario">
+   <label>Nombre de usuario de Roblox</label>
+   <input id="usuario" placeholder="Tu usuario de Roblox" required>
+   
+   <label>Nombre del sorteo</label>
+   <select id="sorteo" required>
+    <option value="">Selecciona un sorteo</option>
+    <option value="Sorteo de ejemplo">Sorteo de ejemplo</option>
+   </select>
+
+   <label>Prueba de los pasos realizados</label>
+   <input type="file" id="prueba" accept="image/*" required>
+   <small>Selecciona una imagen como comprobante. Esta demostración no la envía a un servidor.</small>
+   
+   <br><br>
+   <button type="submit">SOLICITAR TICKET 🎟️</button>
+  </form>
+  <div id="resultado" class="ticket hidden"></div>
+ </div>
+</section>
+
+<section id="participantes">
+ <h2>👥 PARTICIPANTES</h2>
+ <div class="card">
+  <p>Los participantes verificados aparecerán aquí.</p>
+  <small>La lista pública se habilitará al conectar la base de datos.</small>
+ </div>
+</section>
+
+<section id="reglas">
+ <h2>📋 REGLAS DE LOS SORTEOS</h2>
+ <div class="card">
+  <ul>
+   <li>Seguir todas las cuentas indicadas.</li>
+   <li>Dar like a las publicaciones.</li>
+   <li>Comentar en las publicaciones.</li>
+   <li>Compartir las publicaciones.</li>
+   <li>Enviar pruebas de los pasos realizados.</li>
+   <li>Utilizar un usuario válido de Roblox.</li>
+   <li>Respetar las fechas y condiciones de cada sorteo.</li>
+  </ul>
+ </div>
+</section>
+
+<section id="ganadores">
+ <h2>🏆 GANADORES</h2>
+ <div class="card">
+  <div class="prize">🏆</div>
+  <p>¡Aquí publicaremos los ganadores oficiales!</p>
+  <small>Aún no hay ganadores publicados.</small>
+ </div>
+</section>
+
+<section id="historial">
+ <h2>📜 HISTORIAL DE SORTEOS</h2>
+ <div class="card">
+  <p>Los sorteos finalizados aparecerán aquí.</p>
+ </div>
+</section>
+
+<section id="proximos">
+ <h2>📅 PRÓXIMOS SORTEOS</h2>
+ <div class="card">
+  <p>¡Pronto anunciaremos nuevas sorpresas!</p>
+ </div>
+</section>
+
+<section id="admin">
+ <h2>🔐 ADMINISTRACIÓN</h2>
+ <div class="card">
+  <p>Panel exclusivo para administradores autorizados.</p>
+  <small>El acceso seguro y las funciones de administración se configurarán al conectar el sistema de autenticación y la base de datos.</small>
+ </div>
+</section>
+
+<footer>
+ <h3>💜 SORTEOS ROBLOX 💙</h3>
+ <p>Gracias por formar parte de nuestra comunidad.</p>
+ <small>Comunidad independiente de sorteos. No afiliada oficialmente a Roblox.</small>
+</footer>
+
+<script>
+document.getElementById("formulario").addEventListener("submit",function(e){
+ e.preventDefault();
+ const usuario=document.getElementById("usuario").value.trim();
+ const sorteo=document.getElementById("sorteo").value;
+ const prueba=document.getElementById("prueba").files[0];
+ if(!usuario || !sorteo || !prueba)return;
+
+ const ticket="SR-"+Math.random().toString(36).substring(2,8).toUpperCase();
+ const resultado=document.getElementById("resultado");
+ resultado.classList.remove("hidden");
+ resultado.innerHTML=
+ "<h3>🎟️ Solicitud de demostración</h3>"+
+ "<p>Usuario: "+usuario.replace(/[&<>"']/g,"")+"</p>"+
+ "<p>Sorteo: "+sorteo+"</p>"+
+ "<h2>"+ticket+"</h2>"+
+ "<small>Este ticket es de prueba. Tu participación aún no ha sido registrada.</small>";
+});
+</script>
+
+</body>
+</html>
