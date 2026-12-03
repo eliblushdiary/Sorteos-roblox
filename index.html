@@ -203,4 +203,18 @@ document.getElementById("formulario").addEventListener("submit",function(e){
 </script>
 
 </body>
+ <!-- Conexion con Supabase -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+  const SUPABASE_URL = "https://ncmenlnfttpwvmliwkgt.supabase.co";
+  const SUPABASE_KEY = "TU_PUBLISHABLE_KEY";
+
+  const robloxSupabase = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+  );
+
+  console.log("Sorteos Roblox conectado con Supabase");
+</script>
 </html>
